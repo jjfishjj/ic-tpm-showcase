@@ -1,0 +1,59 @@
+/* Mobile layout refinements for views that became denser when text was enlarged. */
+@media (max-width: 680px) {
+  .program-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    min-height: 0;
+    padding: 18px 16px;
+  }
+  .program-banner .banner-main { width: 100%; }
+  .program-banner .banner-main h2 { font-size: 25px !important; }
+  .program-banner .banner-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+  .program-banner .banner-meta > span { line-height: 1.45; }
+  .program-banner .banner-progress {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    align-self: flex-start;
+    gap: 12px;
+    margin: 12px 0 0;
+  }
+  .program-banner .progress-ring { width: 58px; height: 58px; }
+  .program-banner .banner-health { align-items: flex-start; }
+  .program-banner .banner-decoration { display: none; }
+
+  #view-risks .risk-summary { grid-template-columns: 1fr; gap: 8px; }
+  #view-risks .risk-summary-card { min-height: 72px; padding: 12px 14px; }
+  #view-risks .risk-summary-card > div { min-width: 82px; }
+  #view-risks .risk-summary-card small { font-size: 12px !important; }
+  #view-risks .risk-summary-card strong { font-size: 16px !important; }
+  #view-risks .risk-summary-hint { color: #4b5970 !important; font-size: 11px !important; line-height: 1.4; }
+
+  #view-growth .growth-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    min-height: 0;
+    padding: 18px;
+  }
+  #view-growth .growth-hero > div:first-child { max-width: none; }
+  #view-growth .growth-hero h2 { max-width: none; font-size: 18px !important; line-height: 1.4; }
+  #view-growth .growth-hero p { max-width: none; }
+  #view-growth .growth-stat { align-self: flex-start; margin: 0; }
+  #view-growth .growth-stat strong { font-size: 18px !important; }
+  #view-growth .growth-orbit { right: -100px; opacity: .28; pointer-events: none; }
+
+  #view-team .region-grid { grid-template-columns: 1fr; gap: 8px; }
+  #view-team .region-card { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; padding: 12px; }
+  #view-team .region-card > div { min-width: 0; }
+  #view-team .region-card strong { color: #34435a !important; font-size: 13px !important; }
+  #view-team .region-card small { color: #526075 !important; font-size: 12px !important; line-height: 1.4; }
+  #view-team .region-card > b { font-size: 13px !important; }
+  #view-team .team-footnote { color: #526075 !important; font-size: 11px !important; line-height: 1.5; }
+
+  .milestones-panel { overflow-x: auto !important; overflow-y: hidden; scrollbar-width: thin; }
+  .milestone-track { min-width: 520px; }
+}

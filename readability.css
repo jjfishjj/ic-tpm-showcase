@@ -1,0 +1,216 @@
+/* Readability pass: keep the original layout and interactions, but make small text and muted colors easier to read. */
+:root {
+  --ink: #17233d;
+  --muted: #526075;
+  --line: #d8e0eb;
+}
+
+body {
+  color: #17233d;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Navigation and utility text outside the main content. */
+.brand small { color: #b7c4dc; font-size: 10px; }
+.workspace-meta strong { font-size: 13px; }
+.workspace-meta small { color: #b5c2d9; font-size: 11px; }
+.nav-label { color: #aab7cf; font-size: 11px; }
+.nav-item { color: #d1d9e8; font-size: 14px; }
+.nav-shortcut { color: #aab8d1; font-size: 10px; }
+.nav-count { font-size: 11px; }
+.help-card strong { font-size: 13px; }
+.help-card p { color: #d0d9e8; font-size: 12px; }
+.help-card button { color: #d5e0ff; font-size: 12px; }
+.profile-meta strong { font-size: 12px; }
+.profile-meta small { color: #bdc8dc; font-size: 11px; }
+.breadcrumb { color: #58677e; font-size: 13px; }
+.breadcrumb strong { color: #293952; }
+.search-box input { font-size: 13px; }
+.search-box input::placeholder { color: #66748a; }
+.search-box kbd { color: #58677e; font-size: 11px; }
+
+/* A readable floor for labels and supporting copy across all views. */
+.content-wrap :where(
+  p, small, span, strong, em, b, th, td, label, button, a, li, select, option,
+  dt, dd, .eyebrow, .section-kicker, .demo-pill, .muted, .chart-range,
+  .chart-legend, .stage-node, .stage-status, .empty-state, .risk-summary-hint,
+  .team-total, .footer-note, .growth-eyebrow, .contact-avatar, .profile-avatar,
+  .top-avatar, .workspace-avatar, .region-flag, .opp-icon, .workstream-icon
+) {
+  font-size: max(12px, 1em) !important;
+}
+
+.content-wrap :where(
+  p, small, th, td, .eyebrow, .section-kicker, .muted, .page-subtitle,
+  .metric-head, .metric-foot, .stage-item small, .stage-status, .panel-footnote,
+  .live-label, .chart-range, .chart-legend, .summary-card span, .summary-card small,
+  .risk-summary-card small, .risk-summary-hint, .comm-date, .comm-content p,
+  .stakeholder small, .score-bars span, .governance-cards small, .growth-kpis span,
+  .growth-kpis small, .team-footnote, .region-card small, .opp-main p,
+  .opp-tags span, .opp-value small, .capability small, .footer-note,
+  .contact-strip > span:first-child, .contact-info small, .action-copy strong,
+  .action-copy small
+) {
+  color: #45536a !important;
+}
+
+.page-heading h1 { color: #14213a; font-size: 30px !important; letter-spacing: -.4px; }
+.page-subtitle { color: #4b5970 !important; font-size: 15px !important; }
+.eyebrow, .section-kicker { color: #4b5970 !important; font-size: 11px !important; letter-spacing: .9px; }
+.demo-pill { color: #3e5597 !important; font-size: 11px !important; }
+.btn { font-size: 13px !important; }
+.btn-small { font-size: 12px !important; }
+.metric-head { color: #435169 !important; font-size: 13px !important; }
+.metric-value { color: #17233d; }
+.metric-value > span:first-child { font-size: 14px !important; }
+.metric-unit { color: #4c5b72 !important; font-size: 12px !important; }
+.metric-trend { font-size: 11px !important; }
+.metric-trend.positive { color: #105f49 !important; background: #e7f5ee; }
+.metric-trend.warning { color: #80500b !important; background: #fff1d9; }
+.metric-trend.neutral { color: #465487 !important; background: #eef0fa; }
+.metric-foot { color: #4d5b70 !important; font-size: 11px !important; }
+.panel-header h3 { color: #25344d; font-size: 17px !important; }
+.text-button, .foot-link, .stage-foot-link, .focus-link { color: #3658b2 !important; }
+.text-button, .focus-link { font-size: 12px !important; }
+.stage-item small, .stage-item strong, .stage-status { font-size: 12px !important; }
+.stage-item strong { color: #35445c !important; white-space: normal; line-height: 1.35; }
+.stage-item.done .stage-status { color: #176148 !important; }
+.stage-item.watch .stage-status { color: #82530c !important; }
+.panel-footnote { color: #4d5b70 !important; font-size: 11px !important; }
+.data-table th { color: #45536a !important; font-size: 12px !important; }
+.data-table td { color: #3e4d64 !important; font-size: 12px !important; }
+.data-table td strong { color: #293952 !important; font-size: 12px !important; }
+.table-status, .priority-badge { font-size: 11px !important; font-weight: 600; }
+.table-status.ontrack { color: #145b46 !important; background: #e6f4ed; }
+.table-status.watch { color: #80500b !important; background: #fff1dc; }
+.table-status.future { color: #514588 !important; background: #f0edfb; }
+.priority-badge.high { color: #9b3038 !important; background: #ffeded; }
+.priority-badge.medium { color: #80500b !important; background: #fff2df; }
+.priority-badge.low { color: #145b46 !important; background: #e6f4ed; }
+.chart-legend, .chart-range { color: #45536a !important; font-size: 12px !important; }
+.y-labels text, .x-labels text { fill: #58667b; font-size: 11px; }
+.action-copy strong { color: #34435a !important; font-size: 12px !important; }
+.action-copy small { color: #526075 !important; font-size: 11px !important; }
+.footer-note { color: #526075 !important; font-size: 11px !important; }
+
+/* Preserve high contrast for text that sits on dark hero panels. */
+.program-banner .banner-topline,
+.program-banner .muted-light,
+.program-banner .banner-meta { color: #d5dfef !important; }
+.program-banner .program-chip { color: #e0e8fa !important; font-size: 11px !important; }
+.program-banner .banner-main h2 { font-size: 30px; }
+.program-banner .banner-main h2 span { color: #d4def0 !important; font-size: 17px !important; }
+.program-banner .banner-main > p { color: #e0e8f4 !important; font-size: 13px !important; }
+.program-banner .banner-meta { font-size: 12px !important; }
+.program-banner .banner-meta b { color: #c0cde3 !important; font-size: 11px !important; }
+.program-banner .ring-label small { color: #d4def0 !important; font-size: 11px !important; }
+.program-banner .banner-health small { color: #d0dbee !important; font-size: 11px !important; }
+.program-banner .banner-health small b { color: #8cf0c5 !important; }
+.growth-hero .growth-eyebrow,
+.growth-hero p,
+.growth-hero .growth-stat span,
+.growth-hero .growth-stat small { color: #dce6f5 !important; }
+.growth-hero .growth-eyebrow { font-size: 11px !important; }
+.growth-hero p { font-size: 13px !important; }
+.growth-hero .growth-stat span { font-size: 12px !important; }
+.growth-hero .growth-stat small { font-size: 11px !important; }
+
+/* Client engagement view: stronger body copy, darker supporting text, legible status chips. */
+#view-client .client-top-grid { gap: 16px; }
+#view-client .client-card,
+#view-client .contact-card { min-height: 238px; }
+#view-client .panel-header { margin-bottom: 18px; }
+#view-client .panel-header h3 { font-size: 18px !important; }
+#view-client .muted { color: #4c5a70 !important; font-size: 12px !important; }
+#view-client .health-badge.light { color: #155e48 !important; background: #e8f5ee; border-color: #cde7d8; font-size: 12px !important; }
+#view-client .health-badge.light i { background: #237c5d; }
+#view-client .score-circle { color: #176148; }
+#view-client .score-circle small { color: #4c5b70 !important; font-size: 12px !important; }
+#view-client .client-score-row { gap: 16px; }
+#view-client .client-score-row > div:nth-child(2) > strong { color: #25344d; font-size: 15px !important; }
+#view-client .client-score-row p { color: #4d5b70 !important; font-size: 13px !important; line-height: 1.5; }
+#view-client .score-bars { gap: 9px; }
+#view-client .score-bars span { color: #45536a !important; font-size: 12px !important; gap: 8px; }
+#view-client .score-bars i { width: 100px; height: 6px; flex: none; }
+#view-client .score-bars em { color: #34435a !important; font-size: 12px !important; font-weight: 700; }
+#view-client .stakeholder-list { gap: 13px; }
+#view-client .stakeholder { gap: 10px; }
+#view-client .stakeholder > div { min-width: 0; }
+#view-client .stakeholder > div strong { color: #293952 !important; font-size: 14px !important; }
+#view-client .stakeholder > div small { color: #4d5b70 !important; font-size: 12px !important; line-height: 1.45; }
+#view-client .stakeholder-tag { color: #39485f !important; font-size: 11px !important; font-weight: 600; }
+#view-client .stakeholder-tag.exec { color: #564184 !important; background: #f0ebfa; }
+#view-client .stakeholder-tag.tech { color: #2f4d94 !important; background: #e9effd; }
+#view-client .stakeholder-tag.ops { color: #79500f !important; background: #fff0d9; }
+#view-client .stakeholder-tag.biz { color: #145e4b !important; background: #e7f5ef; }
+#view-client .communication-item { grid-template-columns: 76px 32px minmax(0, 1fr) auto; gap: 12px; padding: 15px 2px; }
+#view-client .comm-date { color: #4d5b70 !important; font-size: 12px !important; line-height: 1.5; }
+#view-client .comm-icon { width: 30px; height: 30px; }
+#view-client .comm-content { min-width: 0; }
+#view-client .comm-content strong { color: #293952 !important; font-size: 14px !important; line-height: 1.45; }
+#view-client .comm-content p { color: #4c5a70 !important; font-size: 12px !important; line-height: 1.6; }
+#view-client .comm-tag { color: #45536a !important; font-size: 11px !important; }
+#view-client .governance-cards { gap: 12px; }
+#view-client .governance-cards > div { min-height: 68px; padding: 13px; gap: 10px; }
+#view-client .governance-cards strong { color: #293952 !important; font-size: 13px !important; }
+#view-client .governance-cards small { color: #4d5b70 !important; font-size: 12px !important; line-height: 1.45; }
+#view-client .governance-cards b { color: #2f405c !important; font-size: 13px !important; }
+
+/* Visible keyboard focus. */
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid #315fcb;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  #view-client .client-top-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  body { font-size: 16px; }
+  .content-wrap { padding: 18px 12px 22px; }
+  .breadcrumb { font-size: 11px; }
+  .page-heading h1 { font-size: 26px !important; }
+  .page-subtitle { font-size: 14px !important; line-height: 1.55; }
+  .panel { padding: 16px; }
+  .panel-header h3 { font-size: 16px !important; }
+  .metric-head { font-size: 12px !important; }
+  .metric-foot { font-size: 11px !important; }
+  .stage-list { grid-template-columns: repeat(5, minmax(100px, 1fr)); overflow-x: auto; padding: 3px 2px 10px; }
+  .stage-list:before { left: 50px; right: 50px; }
+  .stage-item strong { font-size: 12px !important; }
+  .stage-status { font-size: 11px !important; }
+  .footer-note { font-size: 11px !important; flex-wrap: wrap; }
+
+  #view-client .client-top-grid { gap: 12px; }
+  #view-client .client-card,
+  #view-client .contact-card { min-height: 0; }
+  #view-client .panel-header h3 { font-size: 17px !important; }
+  #view-client .client-score-row { gap: 13px; }
+  #view-client .score-circle { width: 66px; height: 66px; font-size: 19px; }
+  #view-client .client-score-row > div:nth-child(2) { min-width: 0; }
+  #view-client .client-score-row > div:nth-child(2) > strong { font-size: 14px !important; line-height: 1.45; }
+  #view-client .client-score-row p { font-size: 13px !important; }
+  #view-client .score-bars { gap: 10px; }
+  #view-client .score-bars span { flex-wrap: nowrap; font-size: 12px !important; gap: 6px; }
+  #view-client .score-bars i { width: 64px; }
+  #view-client .stakeholder-list { gap: 14px; }
+  #view-client .stakeholder { align-items: flex-start; gap: 8px; }
+  #view-client .stakeholder .contact-avatar { flex: none; }
+  #view-client .stakeholder > div { flex: 1; }
+  #view-client .stakeholder > div strong { font-size: 14px !important; line-height: 1.4; }
+  #view-client .stakeholder > div small { font-size: 12px !important; overflow-wrap: anywhere; }
+  #view-client .stakeholder-tag { flex: none; font-size: 11px !important; }
+  #view-client .communication-item { grid-template-columns: 58px 28px minmax(0, 1fr); gap: 8px; padding: 14px 0; }
+  #view-client .comm-date { font-size: 12px !important; }
+  #view-client .comm-icon { width: 27px; height: 27px; }
+  #view-client .comm-content strong { font-size: 14px !important; }
+  #view-client .comm-content p { font-size: 13px !important; overflow-wrap: anywhere; }
+  #view-client .comm-tag { display: none; }
+  #view-client .governance-cards { grid-template-columns: 1fr; gap: 9px; }
+  #view-client .governance-cards > div { min-height: 62px; padding: 13px; }
+  #view-client .governance-cards strong { font-size: 14px !important; }
+  #view-client .governance-cards small { font-size: 12px !important; }
+  #view-client .governance-cards b { font-size: 13px !important; }
+}
